@@ -58,5 +58,5 @@ with open('quotes.json', 'r') as file:
 # Create an image for each quote
 for i, quote in enumerate(quotes):
   image_path = f'images/quote_{i}.jpg'
-  create_image_with_text(quote, image_path, font_size=80, width=3456, height=2234)
+  create_image_with_text(quote, image_path, font_size=50, width=3456, height=2234)
 
