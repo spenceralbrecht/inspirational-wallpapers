@@ -10,7 +10,7 @@ def create_image_with_text(quote,
                            width=1080,
                            height=2400,
                            text_color="white",
-                           font="Roboto-Bold.ttf"):                           
+                           font="static/RockSalt-Regular.ttf"):                           
 
   # Create image
   image = Image.new("RGB", (width, height), "black")
@@ -19,7 +19,7 @@ def create_image_with_text(quote,
   font = ImageFont.truetype(font, font_size)
 
   # Wrap quote
-  wrap_width = 30
+  wrap_width = 60
   wrapped_text = "\n".join(textwrap.wrap(quote, width=wrap_width))
 
   # Draw text off-screen first
