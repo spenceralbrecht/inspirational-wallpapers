@@ -10,35 +10,21 @@ This repository provides a set of tools to extract quotes from your Google Keep 
 4. Click on "Create export". You will be notified once the data export is ready.
 5. Download the exported data, which will be in a ZIP format.
 
-## Step 2: Upload the Data to a Replit Repl
+## Step 2: Add the new data to the workspace
 
-1. Go to [Replit](https://replit.com/) and create a new Repl.
-2. Extract the ZIP file containing your Google Keep data.
-3. Upload the entire extracted folder to the Repl's workspace.
+1. Extract the "takeout" ZIP file containing your Google Keep data
+2. Add the `Keep` folder to the root directory here
 
-## Step 3: Extract Quotes from Google Keep Data
+## Step 3: Generate the images
+```bash
+poetry install
+poetry run python main.py
+```
 
-1. In the Repl, you will find a Python script named `extract_quotes.py`.
-2. Run the script by clicking the "Run" button or using the command below:
-   ```bash
-   python extract_quotes.py
-   ```
-3. The script will process the Google Keep data and extract all the quotes into a single JSON file named `quotes.json`.
-
-## Step 4: Generate Phone Wallpapers for Each Quote
-
-1. In the Repl, you will also find another Python script named `generate_images.py`.
-2. Ensure that the `quotes.json` file is present in the workspace.
-3. Run the script using the command:
-   ```bash
-   python generate_images.py
-   ```
-4. The script will read each quote from the `quotes.json` file and generate a phone wallpaper for each quote. The images will be stored in the `images/` folder.
 
 ## Step 5: Download the Generated Wallpapers
 
-1. After the `generate_images.py` script has completed running, go to the `images/` folder in the Repl's workspace.
-2. Download all the generated images, and they are ready to be used as wallpapers on your phone!
+1. Download all the generated images from the `/images` folder, and they are ready to be used as wallpapers!
 
 ## Notes
 
