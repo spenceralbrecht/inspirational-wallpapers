@@ -1,9 +1,43 @@
 from PIL import Image, ImageDraw, ImageFont
-import textwrap
 import json
 import os
 
 DEFAULT_FONT = os.path.join(os.path.dirname(__file__), "static", "Roboto-Bold.ttf")
+
+
+def wrap_text_to_width(text, font, max_width):
+  lines = []
+
+  for paragraph in text.splitlines() or [""]:
+    if not paragraph:
+      lines.append("")
+      continue
+
+    line = ""
+    for word in paragraph.split():
+      candidate = f"{line} {word}" if line else word
+      if font.getlength(candidate) <= max_width:
+        line = candidate
+        continue
+
+      if line:
+        lines.append(line)
+        line = ""
+
+      segment = ""
+      for character in word:
+        candidate = f"{segment}{character}"
+        if segment and font.getlength(candidate) > max_width:
+          lines.append(segment)
+          segment = character
+        else:
+          segment = candidate
+      line = segment
+
+    if line:
+      lines.append(line)
+
+  return "\n".join(lines)
 
 def create_image_with_text(quote,
                            image_path,
@@ -19,9 +53,8 @@ def create_image_with_text(quote,
   # Load font
   font = ImageFont.truetype(font, font_size)
 
-  # Wrap quote
-  wrap_width = 60
-  wrapped_text = "\n".join(textwrap.wrap(quote, width=wrap_width))
+  # Keep a stable margin regardless of canvas or font size.
+  wrapped_text = wrap_text_to_width(quote, font, width * 0.9)
 
   # Draw text off-screen first
   tmp = Image.new("RGB", (width, height))
