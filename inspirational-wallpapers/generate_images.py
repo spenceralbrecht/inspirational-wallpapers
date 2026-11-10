@@ -59,7 +59,7 @@ for i, quote in enumerate(quotes):
   image_path = f'images/quote_{i}.jpg'
   # 1440 x 2560 for HD mobile phone wallpapers
   # 3456 x 2234 for HD desktop wallpapers
-  create_image_with_text(quote, image_path, font_size=50, width=3456, height=2234)
+  create_image_with_text(quote, image_path, font_size=50, width=1440, height=2560)
 def generate_images(quotes_file='quotes.json', output_dir='images', font_size=50, width=3456, height=2234):
     # Check if the output directory exists; if not, create it
     if not os.path.exists(output_dir):
